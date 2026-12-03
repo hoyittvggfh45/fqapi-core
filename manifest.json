@@ -28,6 +28,27 @@
           "sha256": "b134dea32ed139f88d6d7ca4d3360deb51c10e8f02eea814ce1110271d993a8b"
         }
       }
+    },
+    {
+      "id": "1.0.207+212",
+      "version": "1.0.207+212",
+      "released": "2026-12-03",
+      "min_app": "2026.12.19",
+      "notes": "什锦铺上游原版核心（同源代码，上游工具链产出）。想回上游原味就换这个，换回来在下面点「换回内置核心」。",
+      "artifacts": {
+        "android-arm64": {
+          "file": "fqapi_core-1.0.207+212-android-arm64.so",
+          "url": "https://cdn.jsdelivr.net/gh/hoyittvggfh45/fqapi-core@main/core/fqapi_core-1.0.207+212-android-arm64.so",
+          "size": 7061312,
+          "sha256": "3136dca9a3d477837f06786a211a961e66f31f4c5766739d5875b00f0239603b"
+        },
+        "android-armv7": {
+          "file": "fqapi_core-1.0.207+212-android-armv7.so",
+          "url": "https://cdn.jsdelivr.net/gh/hoyittvggfh45/fqapi-core@main/core/fqapi_core-1.0.207+212-android-armv7.so",
+          "size": 4593320,
+          "sha256": "6a470a2c51ab95a5d1a525f6820cf376bf914218a9b634970781900aeaa0d9ef"
+        }
+      }
     }
   ]
 }
