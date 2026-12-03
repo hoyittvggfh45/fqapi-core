@@ -1,0 +1,3 @@
+rust/target/
+*.log
+.DS_Store

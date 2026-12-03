@@ -1,0 +1,61 @@
+name: build-core
+
+# 核心引擎的云端构建：推 v* 标签就编三 ABI，产物直接挂到 Release。
+# 只在核心仓库里编，主仓不再需要 Rust 工具链也能出包（主仓用 prebuilt）。
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本号（例如 2026.12.21）"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 解析版本号
+        id: ver
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            echo "version=${{ github.event.inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 装 Rust 三 target
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+
+      - name: 装 NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358"
+
+      - name: 编核心
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
+        run: |
+          bash scripts/build-core.sh "${{ steps.ver.outputs.version }}"
+
+      - name: 出校验清单
+        run: |
+          cd core && sha256sum *.so > ../SHA256SUMS.txt && cd ..
+          cat SHA256SUMS.txt
+
+      - name: 挂 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: v${{ steps.ver.outputs.version }}
+          files: |
+            core/*.so
+            manifest.json
+            SHA256SUMS.txt
+          fail_on_unmatched_files: false
